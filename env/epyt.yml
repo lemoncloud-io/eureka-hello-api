@@ -10,6 +10,11 @@ default_env: &default_env
   TS: 1                   # time-stamp in line
   NAME: 'epyt'           # profile name.
   REPORT_ERROR: 0         # do not self-report. the fallback topic is the one this instance subscribes.
+  # v4·v5 혼재 구간 (HOW_TO_UPGRADE_V5 § 15.5). 모든 호출자·수신자가 v5 가 되면 걷는다.
+  # 받기 기본값은 reject, 보내기 기본값은 off 라 둘 다 명시해야 한다.
+  # EPYT 계정은 dev·prod 양쪽에 아직 v4 서비스가 있어 default_env 에 둔다.
+  PROTOCOL_LEGACY_ACCEPT: warn
+  PROTOCOL_LEGACY_CONTEXT: send
   MY_S3_BUCKET: eureka-epyt-hello-www   # S3 Bucket to use.
 
 #-----------------------------------
